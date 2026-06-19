@@ -1,0 +1,11 @@
+fastapi
+uvicorn
+librosa
+soundfile
+psycopg2-binary
+pgvector
+sqlalchemy
+python-dotenv
+torch
+laion-clap
+python-multipart

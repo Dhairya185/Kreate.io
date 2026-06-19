@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KREATE.IO — AI-Driven Sound Synthesis for Creators</title>
+  <meta name="description" content="Generate unique vector-mapped audio assets with AI. Semantic search, synthesis engine, and vector map for sound creators." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <div id="app">
+
+    <!-- ============================================================
+         SIDEBAR (shared across all pages)
+    ============================================================ -->
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <div class="logo-mark">△</div>
+        <div>
+          <div class="logo-text">KREATE.IO</div>
+          <div class="logo-sub">AUDIO AI STUDIO</div>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-section-label">Workspace</div>
+        <button class="nav-item active" id="nav-landing" onclick="navigateTo('landing')">
+          <svg class="nav-icon" width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="2"/><path d="m21 21-4.35-4.35" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          Search
+        </button>
+        <button class="nav-item" id="nav-library" onclick="navigateTo('library')">
+          <svg class="nav-icon" width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M4 19V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z" stroke="currentColor" stroke-width="2"/><path d="M9 7h6M9 11h6M9 15h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          Library
+          <span class="nav-badge">6</span>
+        </button>
+        <button class="nav-item" id="nav-map" onclick="navigateTo('map')">
+          <svg class="nav-icon" width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"/><circle cx="6" cy="7" r="2" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="17" r="2" stroke="currentColor" stroke-width="2"/><path d="M8 8l2.5 2.5M13.5 13.5L16 16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          Vector Map
+        </button>
+        <button class="nav-item" id="nav-synthesis" onclick="navigateTo('synthesis')">
+          <svg class="nav-icon" width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="3" y="8" width="18" height="2" rx="1" stroke="currentColor" stroke-width="1.5"/><rect x="3" y="14" width="18" height="2" rx="1" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="9" r="2" fill="currentColor"/><circle cx="16" cy="15" r="2" fill="currentColor"/></svg>
+          Synthesis
+        </button>
+      </div>
+
+      <div class="sidebar-divider"></div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-section-label">Projects</div>
+        <button class="nav-item" onclick="navigateTo('library')">
+          <svg class="nav-icon" width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" stroke="currentColor" stroke-width="2"/></svg>
+          FILM_007_007
+        </button>
+        <button class="nav-item" onclick="navigateTo('library')">
+          <svg class="nav-icon" width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" stroke="currentColor" stroke-width="2"/></svg>
+          CINEMATIC_SFX
+        </button>
+        <button class="nav-item" onclick="navigateTo('library')">
+          <svg class="nav-icon" width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" stroke="currentColor" stroke-width="2"/></svg>
+          VR_SLATE
+        </button>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="user-card">
+          <div class="user-avatar">👤</div>
+          <div class="user-info">
+            <div class="user-name">Studio Account</div>
+            <div class="user-plan">PRO PLAN</div>
+          </div>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M9 18l6-6-6-6" stroke="#666680" stroke-width="2" stroke-linecap="round"/></svg>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ============================================================
+         MAIN CONTENT AREA
+    ============================================================ -->
+    <main class="main-content">
+
+      <!-- ====== LANDING PAGE ====== -->
+      <section id="page-landing" class="page active">
+        <!-- Topbar -->
+        <div class="topbar">
+          <div>
+            <div class="topbar-title">Sound Search</div>
+            <div class="topbar-subtitle">SEMANTIC AI RETRIEVAL</div>
+          </div>
+          <div class="topbar-search" style="margin-left: 24px;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="8" stroke="#666680" stroke-width="2"/><path d="m21 21-4.35-4.35" stroke="#666680" stroke-width="2" stroke-linecap="round"/></svg>
+            <input type="text" placeholder="Search for sounds, effects, presets..." id="hero-search-input" />
+          </div>
+          <div class="topbar-actions">
+            <div class="status-dot"></div>
+            <span style="font-family:var(--font-mono);font-size:9px;color:#4ade80;letter-spacing:0.08em;">AI ONLINE</span>
+            <button class="topbar-btn primary" id="btn-search-now">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="8" stroke="white" stroke-width="2.5"/><path d="m21 21-4.35-4.35" stroke="white" stroke-width="2.5" stroke-linecap="round"/></svg>
+              SEARCH
+            </button>
+            <button class="topbar-btn" id="btn-login" onclick="navigateTo('library')">LOG IN ↗</button>
+          </div>
+        </div>
+
+        <!-- Landing layout -->
+        <div class="landing-layout">
+          <!-- Left hero panel -->
+          <div class="hero-panel">
+            <div class="hero-badge">
+              <div class="badge-icon-wrap">
+                <svg width="10" height="10" viewBox="0 0 24 24" fill="none"><path d="M12 2L13.5 8.5L20 7L15.5 12L20 17L13.5 15.5L12 22L10.5 15.5L4 17L8.5 12L4 7L10.5 8.5L12 2Z" fill="white"/></svg>
+              </div>
+              <span class="hero-badge-text">LAION-CLAP · VECTOR SEARCH · 400+ MODELS</span>
+            </div>
+
+            <h1 class="hero-title">
+              AI-Driven<br/>
+              <span class="accent">sound synthesis</span><br/>
+              for creators
+            </h1>
+
+            <p class="hero-desc">Input semantic text or upload audio to generate unique vector-mapped assets for your production pipeline. Find the perfect sound in milliseconds — not hours.</p>
+
+            <div class="hero-search-group">
+              <input type="text" id="hero-search-input-main" placeholder="Describe the sound you need..." class="search-input-hero" />
+              <button class="btn-search-hero" id="btn-search-hero">SEARCH NOW</button>
+            </div>
+
+            <div class="search-tags-row">
+              <div class="search-tag" id="tag-vocal">
+                <div class="search-tag-icon">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M12 1a4 4 0 0 1 4 4v6a4 4 0 0 1-8 0V5a4 4 0 0 1 4-4z" fill="#666680"/><path d="M19 10a7 7 0 0 1-14 0" stroke="#666680" stroke-width="2" stroke-linecap="round"/></svg>
+                </div>
+                <span class="search-tag-label">VOCAL SEARCH</span>
+              </div>
+              <div class="search-tag">
+                <div class="search-tag-icon">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" stroke="#666680" stroke-width="2"/></svg>
+                </div>
+                <span class="search-tag-label">DESCRIBE SCENE</span>
+              </div>
+              <div class="search-tag">
+                <div class="search-tag-icon">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" stroke="#666680" stroke-width="2"/><polyline points="14 2 14 8 20 8" stroke="#666680" stroke-width="2"/></svg>
+                </div>
+                <span class="search-tag-label">UPLOAD AUDIO</span>
+              </div>
+              <span style="font-family:var(--font-mono);font-size:9px;color:var(--text-muted);padding-left:4px;">✦ Free generation for new users</span>
+            </div>
+
+            <div class="hero-stats">
+              <div class="stat-item">
+                <div class="stat-number">12k+</div>
+                <div class="stat-label">ASSETS GENERATED</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-number">0.23ms</div>
+                <div class="stat-label">AVG SYNTHESIS TIME</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-number">400+</div>
+                <div class="stat-label">VECTOR MODELS</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-number">99.8%</div>
+                <div class="stat-label">ACCURACY RATE</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right preview panel -->
+          <div class="hero-right-panel">
+            <div class="hero-visual-area">
+              <div class="hero-3d-scene">
+                <div class="shape shape-cyan"></div>
+                <div class="shape shape-purple"></div>
+                <div class="shape shape-peach"></div>
+                <div class="shape shape-green-ring"></div>
+                <div class="shape shape-white-cube"></div>
+                <div class="shape shape-megaphone">
+                  <div class="mega-icon">📢</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="hero-recent-queries">
+              <div class="hero-recent-label">RECENT SEARCHES</div>
+              <div class="recent-query-item" onclick="navigateTo('library')">
+                <div class="recent-query-dot" style="background:#4F8EF7"></div>
+                <span class="recent-query-text">deep rolling thunder in the distance</span>
+                <span class="recent-query-time">2m ago</span>
+              </div>
+              <div class="recent-query-item" onclick="navigateTo('library')">
+                <div class="recent-query-dot" style="background:#a855f7"></div>
+                <span class="recent-query-text">sci-fi door mechanism with reverb</span>
+                <span class="recent-query-time">18m ago</span>
+              </div>
+              <div class="recent-query-item" onclick="navigateTo('library')">
+                <div class="recent-query-dot" style="background:#22d3ee"></div>
+                <span class="recent-query-text">aggressive impact stinger 120bpm</span>
+                <span class="recent-query-time">1h ago</span>
+              </div>
+              <div class="recent-query-item" onclick="navigateTo('library')">
+                <div class="recent-query-dot" style="background:#4ade80"></div>
+                <span class="recent-query-text">ambient rain on glass soft loop</span>
+                <span class="recent-query-time">3h ago</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====== LIBRARY PAGE ====== -->
+      <section id="page-library" class="page">
+        <!-- Topbar -->
+        <div class="topbar">
+          <div>
+            <div class="topbar-title">Library &amp; Workspace</div>
+            <div class="topbar-subtitle">HIGH-FIDELITY ASSET VAULT</div>
+          </div>
+          <div class="topbar-search" style="margin-left:24px;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="8" stroke="#666680" stroke-width="2"/><path d="m21 21-4.35-4.35" stroke="#666680" stroke-width="2" stroke-linecap="round"/></svg>
+            <input type="text" placeholder="Global asset search..." id="lib-search-input" />
+          </div>
+          <div class="topbar-actions">
+            <div class="pulse-dot"></div>
+            <span style="font-family:var(--font-mono);font-size:9px;color:var(--blue);letter-spacing:0.08em;">AI VECTOR SYNC</span>
+            <button class="topbar-btn">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M4 6h16M7 12h10M10 18h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              FILTER
+            </button>
+            <button class="topbar-btn primary" onclick="navigateTo('synthesis')">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none"><polygon points="5,3 19,12 5,21" fill="white"/></svg>
+              OPEN SYNTHESIS
+            </button>
+          </div>
+        </div>
+
+        <div class="library-layout">
+          <!-- Left: asset list pane -->
+          <div class="library-pane">
+            <div class="library-pane-header">
+              <div class="library-pane-title">
+                <span>Assets <span style="color:var(--text-muted);font-weight:400;">6 items</span></span>
+                <div style="display:flex;gap:8px;align-items:center;">
+                  <div style="display:flex;gap:6px;overflow-x:auto;">
+                    <div class="history-pill"><span class="history-pill-icon">🕐</span><span class="history-pill-text">Ran past filtered searches</span></div>
+                    <div class="history-pill"><span class="history-pill-icon">🕐</span><span class="history-pill-text">email_blast_chase-fx</span></div>
+                    <div class="history-pill"><span class="history-pill-icon">🕐</span><span class="history-pill-text">user-added shots</span></div>
+                  </div>
+                </div>
+              </div>
+              <div class="filter-chips">
+                <span class="chip active">ALL</span>
+                <span class="chip">STINGER</span>
+                <span class="chip">LOOP</span>
+                <span class="chip">STEM</span>
+                <span class="chip">DEMO</span>
+                <span class="chip">NEW</span>
+              </div>
+            </div>
+
+            <!-- Asset table -->
+            <div class="asset-table">
+              <div class="asset-table-head">
+                <div class="asset-th">NAME</div>
+                <div class="asset-th">TYPE</div>
+                <div class="asset-th">DURATION</div>
+                <div class="asset-th">WAVEFORM</div>
+                <div class="asset-th"></div>
+              </div>
+
+              <!-- Row 1 -->
+              <div class="asset-row active-row" onclick="selectAsset(this, 'Ethereal_Whips_01', 'Stinger / Organic', '#ff6b6b')">
+                <div class="asset-cell-name">
+                  <div class="asset-thumb" style="background:linear-gradient(135deg,#ff4444,#ff8800)">🔴</div>
+                  <div>
+                    <div class="asset-name">Ethereal_Whips_01</div>
+                    <div class="asset-name-sub">-9.4db · 48kHz · WAV</div>
+                  </div>
+                  <span class="asset-badge badge-new">NEW</span>
+                </div>
+                <div class="asset-cell">Stinger</div>
+                <div class="asset-cell">1.2s</div>
+                <div class="asset-waveform-cell"><canvas id="wv1" width="120" height="28"></canvas></div>
+                <div class="asset-actions-cell">
+                  <button class="row-action-btn" onclick="event.stopPropagation();navigateTo('synthesis')">
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none"><polygon points="5,3 19,12 5,21" fill="currentColor"/></svg>
+                  </button>
+                  <button class="row-action-btn like-btn">
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" stroke="currentColor" stroke-width="2"/></svg>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Row 2 -->
+              <div class="asset-row" onclick="selectAsset(this, 'Thunder_Clap_Modular', 'Percussion / Impact', '#4F8EF7')">
+                <div class="asset-cell-name">
+                  <div class="asset-thumb" style="background:linear-gradient(135deg,#334,#223)">⚡</div>
+                  <div>
+                    <div class="asset-name">Thunder_Clap_Modular</div>
+                    <div class="asset-name-sub">172 BPM · 1 Bar · WAV</div>
+                  </div>
+                  <span class="asset-badge badge-loop">LOOP</span>
+                </div>
+                <div class="asset-cell">Loop</div>
+                <div class="asset-cell">1 Bar</div>
+                <div class="asset-waveform-cell"><canvas id="wv2" width="120" height="28"></canvas></div>
+                <div class="asset-actions-cell">
+                  <button class="row-action-btn" onclick="event.stopPropagation();navigateTo('synthesis')">
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none"><polygon points="5,3 19,12 5,21" fill="currentColor"/></svg>
+                  </button>
+                  <button class="row-action-btn like-btn">
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" stroke="currentColor" stroke-width="2"/></svg>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Row 3 (playing) -->
+              <div class="asset-row" onclick="selectAsset(this, 'Digital_Rain_Synth', 'Synthetic / Scatter', '#4F8EF7')">
+                <div class="asset-cell-name">
+                  <div class="asset-thumb" style="background:linear-gradient(135deg,#0a1428,#0a2040)">🔵</div>
+                  <div>
+                    <div class="asset-name">Digital_Rain_Synth</div>
+                    <div class="asset-name-sub">0.1s attack · Stem · WAV</div>
+                  </div>
+                  <span class="asset-badge badge-demo">DEMO</span>
+                </div>
+                <div class="asset-cell">Stem</div>
+                <div class="asset-cell">1 Min</div>
+                <div class="asset-waveform-cell"><canvas id="wv3" width="120" height="28"></canvas></div>
+                <div class="asset-actions-cell">
+                  <button class="row-action-btn playing">
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none"><rect x="6" y="4" width="4" height="16" fill="white"/><rect x="14" y="4" width="4" height="16" fill="white"/></svg>
+                  </button>
+                  <button class="row-action-btn like-btn liked">
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" stroke="#4F8EF7" fill="#4F8EF7" stroke-width="2"/></svg>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Row 4 -->
+              <div class="asset-row" onclick="selectAsset(this, 'Vocal_Chop_A_Min', 'Vocal / Melodic', '#f87171')">
+                <div class="asset-cell-name">
+                  <div class="asset-thumb" style="background:linear-gradient(135deg,#1a0a0a,#300)">🎤</div>
+                  <div>
+                    <div class="asset-name">Vocal_Chop_A_Min</div>
+                    <div class="asset-name-sub">96 BPM · A Minor · WAV</div>
+                  </div>
+                </div>
+                <div class="asset-cell">Chop</div>
+                <div class="asset-cell">4.2s</div>
+                <div class="asset-waveform-cell"><canvas id="wv4" width="120" height="28"></canvas></div>
+                <div class="asset-actions-cell">
+                  <button class="row-action-btn" onclick="event.stopPropagation();navigateTo('synthesis')">
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none"><polygon points="5,3 19,12 5,21" fill="currentColor"/></svg>
+                  </button>
+                  <button class="row-action-btn like-btn">
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" stroke="currentColor" stroke-width="2"/></svg>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Row 5 -->
+              <div class="asset-row" onclick="selectAsset(this, 'Dystopian_Drone', 'Drone / Dark', '#fb923c')">
+                <div class="asset-cell-name">
+                  <div class="asset-thumb" style="background:linear-gradient(135deg,#150a00,#2a1500)">🎵</div>
+                  <div>
+                    <div class="asset-name">Dystopian_Drone</div>
+                    <div class="asset-name-sub">32-bit · Atmos · WAV</div>
+                  </div>
+                </div>
+                <div class="asset-cell">Drone</div>
+                <div class="asset-cell">2 Min</div>
+                <div class="asset-waveform-cell"><canvas id="wv5" width="120" height="28"></canvas></div>
+                <div class="asset-actions-cell">
+                  <button class="row-action-btn" onclick="event.stopPropagation();navigateTo('synthesis')">
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none"><polygon points="5,3 19,12 5,21" fill="currentColor"/></svg>
+                  </button>
+                  <button class="row-action-btn like-btn">
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" stroke="currentColor" stroke-width="2"/></svg>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Row 6 -->
+              <div class="asset-row" onclick="selectAsset(this, 'Kick_Impact_Massive', 'Percussion / Sub', '#facc15')">
+                <div class="asset-cell-name">
+                  <div class="asset-thumb" style="background:linear-gradient(135deg,#0a0800,#1a1200)">💥</div>
+                  <div>
+                    <div class="asset-name">Kick_Impact_Massive</div>
+                    <div class="asset-name-sub">Sub 60Hz · Impact · WAV</div>
+                  </div>
+                </div>
+                <div class="asset-cell">Impact</div>
+                <div class="asset-cell">0.8s</div>
+                <div class="asset-waveform-cell"><canvas id="wv6" width="120" height="28"></canvas></div>
+                <div class="asset-actions-cell">
+                  <button class="row-action-btn" onclick="event.stopPropagation();navigateTo('synthesis')">
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none"><polygon points="5,3 19,12 5,21" fill="currentColor"/></svg>
+                  </button>
+                  <button class="row-action-btn like-btn">
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" stroke="currentColor" stroke-width="2"/></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Exports row -->
+            <div class="library-exports-row">
+              <div class="exports-header">
+                <span class="exports-title">Recent Exports</span>
+                <button class="btn-see-all">SEE ALL ↗</button>
+              </div>
+              <div class="export-row">
+                <div class="export-card">
+                  <div class="export-icon">📦</div>
+                  <div class="export-name">Full_Mix_v4.zip</div>
+                  <div class="export-size">5.4 GB</div>
+                </div>
+                <div class="export-card">
+                  <div class="export-icon">📦</div>
+                  <div class="export-name">Ambient_Sci_01.zip</div>
+                  <div class="export-size">40.9 MB</div>
+                </div>
+                <div class="export-card">
+                  <div class="export-icon">📦</div>
+                  <div class="export-name">Project_Film_Stems.zip</div>
+                  <div class="export-size">124 MB</div>
+                </div>
+                <div class="export-card">
+                  <div class="export-icon">🎵</div>
+                  <div class="export-name">Trailer_Missile_09.wav</div>
+                  <div class="export-size">32.1 MB</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: asset detail panel -->
+          <div class="library-detail-panel">
+            <div class="detail-panel-top">
+              <div class="detail-asset-name" id="detail-name">Ethereal_Whips_01</div>
+              <div class="detail-asset-meta" id="detail-meta">STINGER / ORGANIC · 48kHz · -9.4dB</div>
+
+              <div class="detail-waveform">
+                <canvas id="detail-wv" width="280" height="64"></canvas>
+                <div class="waveform-playhead"></div>
+              </div>
+
+              <div class="detail-btn-row">
+                <button class="btn-detail-play" onclick="navigateTo('synthesis')">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><polygon points="5,3 19,12 5,21" fill="white"/></svg>
+                  Open in Synthesis
+                </button>
+                <div class="btn-detail-icon">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" stroke="currentColor" stroke-width="2"/></svg>
+                </div>
+                <div class="btn-detail-icon">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 15V3m0 12l-4-4m4 4l4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M4 21h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                </div>
+              </div>
+            </div>
+
+            <div class="detail-meta-section">
+              <div class="detail-meta-title">Audio Properties</div>
+              <div class="meta-grid">
+                <div class="meta-item">
+                  <div class="meta-label">SAMPLE RATE</div>
+                  <div class="meta-value">48 kHz</div>
+                </div>
+                <div class="meta-item">
+                  <div class="meta-label">BIT DEPTH</div>
+                  <div class="meta-value">24-bit</div>
+                </div>
+                <div class="meta-item">
+                  <div class="meta-label">LUFS</div>
+                  <div class="meta-value">-14.2</div>
+                </div>
+                <div class="meta-item">
+                  <div class="meta-label">PEAK</div>
+                  <div class="meta-value">-9.4 dB</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="detail-meta-section">
+              <div class="detail-meta-title">Tags</div>
+              <div class="detail-tags">
+                <span class="detail-tag">stinger</span>
+                <span class="detail-tag">organic</span>
+                <span class="detail-tag">impact</span>
+                <span class="detail-tag">high-freq</span>
+                <span class="detail-tag">ethereal</span>
+                <span class="detail-tag">film</span>
+              </div>
+            </div>
+
+            <div class="detail-actions-section">
+              <button class="btn-detail-action" onclick="navigateTo('map')">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><circle cx="6" cy="6" r="3" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="18" r="3" stroke="currentColor" stroke-width="2"/><path d="M9 6h6m-6 12h6M9 9l6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                Find Similar (Vector Search)
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" class="arrow"><path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              </button>
+              <button class="btn-detail-action" onclick="navigateTo('synthesis')">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                Isolate Transients
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" class="arrow"><path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              </button>
+            </div>
+
+            <div class="ai-sync-bar">
+              <div class="pulse-dot"></div>
+              <span class="ai-sync-text">AI VECTOR SYNC ACTIVE</span>
+              <span style="font-family:var(--font-mono);font-size:8px;color:var(--text-muted);margin-left:auto;">VEC 0.772.19</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====== VECTOR MAP PAGE ====== -->
+      <section id="page-map" class="page">
+        <!-- Topbar -->
+        <div class="topbar">
+          <div>
+            <div class="topbar-title">Vector Map</div>
+            <div class="topbar-subtitle">EMBEDDING SPACE EXPLORER</div>
+          </div>
+          <div class="topbar-actions">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <span style="font-family:var(--font-mono);font-size:9px;color:var(--text-muted);">X-VECTOR</span>
+              <span style="font-family:var(--font-mono);font-size:9px;color:var(--text-light);font-weight:700;">0.772.19</span>
+              <span style="font-family:var(--font-mono);font-size:9px;color:var(--text-muted);">Y-VECTOR</span>
+              <span style="font-family:var(--font-mono);font-size:9px;color:var(--text-light);font-weight:700;">-0.114.82</span>
+            </div>
+            <button class="topbar-btn">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="2"/><path d="m21 21-4.35-4.35" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              SEARCH MAP
+            </button>
+            <button class="topbar-btn primary" onclick="navigateTo('library')">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M17 12h-5m0 0H7m5 0V7m0 5v5" stroke="white" stroke-width="2" stroke-linecap="round"/></svg>
+              FIND SIMILAR
+            </button>
+          </div>
+        </div>
+
+        <div class="map-layout">
+          <!-- Map canvas area -->
+          <div class="map-canvas-area">
+            <canvas id="vector-map-canvas"></canvas>
+
+            <div class="map-label" style="left:52%;top:22%" id="map-label-hyper">HYPER_SNARE_01</div>
+            <div class="map-label" style="left:64%;top:56%" id="map-label-digital">Digital_Scatter_X</div>
+            <div class="map-label" style="left:30%;top:38%" id="map-label-thunder">Thunder_Clap</div>
+
+            <!-- Map controls bar -->
+            <div class="map-controls-bar">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="8" stroke="#666680" stroke-width="2"/><path d="M7 11h8M11 7v8" stroke="#666680" stroke-width="2" stroke-linecap="round"/></svg>
+              <input type="range" class="map-zoom-slider" id="map-zoom" min="1" max="5" step="0.1" value="1" />
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="8" stroke="#666680" stroke-width="2"/><path d="M7 11h8" stroke="#666680" stroke-width="2" stroke-linecap="round"/></svg>
+              <div class="map-vector-info" style="margin-left:auto;">
+                <span class="vector-label">X-VECTOR<b>0.772.19</b></span>
+                <span class="vector-label">Y-VECTOR<b>-0.114.82</b></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Map detail panel -->
+          <div class="map-detail-panel">
+            <div class="map-panel-header">
+              <div class="map-panel-title" id="sheet-title">HYPER_SNARE_01</div>
+              <div class="map-panel-sub" id="sheet-subtitle">Cluster: Percussion / Harsh</div>
+            </div>
+
+            <div class="map-sheet-content">
+              <!-- Waveform -->
+              <div class="sheet-waveform" style="margin-bottom:14px;">
+                <canvas id="sheet-wv" width="280" height="60"></canvas>
+                <div class="waveform-playhead"></div>
+              </div>
+
+              <!-- Actions -->
+              <div class="sheet-actions">
+                <button class="btn-preview" onclick="navigateTo('synthesis')">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><polygon points="5,3 19,12 5,21" fill="white"/></svg>
+                  Open in Synthesis
+                </button>
+                <button class="btn-like-sheet">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" stroke="currentColor" stroke-width="2"/></svg>
+                </button>
+              </div>
+
+              <button class="btn-find-similar" onclick="navigateTo('library')" style="margin-bottom:20px;">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M17 12h-5m0 0H7m5 0V7m0 5v5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                FIND SIMILAR (VECTOR SEARCH)
+              </button>
+
+              <!-- Cluster list -->
+              <div class="detail-meta-title" style="margin-bottom:10px;">SOUND CLUSTERS</div>
+              <div class="cluster-list">
+                <div class="cluster-item active-cluster">
+                  <div class="cluster-dot" style="background:#4F8EF7"></div>
+                  <span class="cluster-name">Percussion / Harsh</span>
+                  <span class="cluster-count">3</span>
+                </div>
+                <div class="cluster-item">
+                  <div class="cluster-dot" style="background:#a855f7"></div>
+                  <span class="cluster-name">Synthetic / Scatter</span>
+                  <span class="cluster-count">2</span>
+                </div>
+                <div class="cluster-item">
+                  <div class="cluster-dot" style="background:#22d3ee"></div>
+                  <span class="cluster-name">Percussion / Impact</span>
+                  <span class="cluster-count">2</span>
+                </div>
+                <div class="cluster-item">
+                  <div class="cluster-dot" style="background:#4ade80"></div>
+                  <span class="cluster-name">Stinger / Organic</span>
+                  <span class="cluster-count">1</span>
+                </div>
+                <div class="cluster-item">
+                  <div class="cluster-dot" style="background:#fb923c"></div>
+                  <span class="cluster-name">Drone / Dark</span>
+                  <span class="cluster-count">1</span>
+                </div>
+                <div class="cluster-item">
+                  <div class="cluster-dot" style="background:#f87171"></div>
+                  <span class="cluster-name">Vocal / Melodic</span>
+                  <span class="cluster-count">1</span>
+                </div>
+                <div class="cluster-item">
+                  <div class="cluster-dot" style="background:#facc15"></div>
+                  <span class="cluster-name">Percussion / Sub</span>
+                  <span class="cluster-count">1</span>
+                </div>
+                <div class="cluster-item">
+                  <div class="cluster-dot" style="background:#818cf8"></div>
+                  <span class="cluster-name">Ambient / Soft</span>
+                  <span class="cluster-count">1</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====== SYNTHESIS ENGINE PAGE ====== -->
+      <section id="page-synthesis" class="page">
+        <!-- Topbar -->
+        <div class="topbar">
+          <div>
+            <div class="topbar-title">Synthesis Engine</div>
+            <div class="topbar-subtitle">Refining audio for 04_CHASE_FINAL.mp4</div>
+          </div>
+          <div class="topbar-actions">
+            <button class="btn-live-preview">● LIVE PREVIEW</button>
+            <div class="version-row" style="margin:0;gap:8px;">
+              <button class="ver-tab active" id="ver-v1">V1</button>
+              <button class="ver-tab" id="ver-v2">V2</button>
+              <button class="ver-tab" id="ver-v3">V3</button>
+            </div>
+            <button class="btn-download">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 15V3m0 12l-4-4m4 4l4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M4 21h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              Download
+            </button>
+          </div>
+        </div>
+
+        <div class="synth-layout">
+          <!-- Main synthesis area -->
+          <div class="synth-main">
+            <div class="synth-main-scroll">
+
+              <!-- Video Preview -->
+              <div class="video-preview-container">
+                <div class="video-preview-mock">
+                  <div class="video-bg">
+                    <div class="video-scene-line"></div>
+                    <div class="video-scene-line"></div>
+                    <div class="video-scene-line"></div>
+                  </div>
+                  <div class="video-controls-overlay">
+                    <button class="video-play-btn" id="video-play-btn">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><polygon points="5,3 19,12 5,21" fill="white"/></svg>
+                    </button>
+                  </div>
+                  <div class="video-timeline">
+                    <div class="timeline-bar">
+                      <div class="timeline-progress" id="timeline-progress"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Multi-track -->
+              <div class="multitrack-container">
+                <div class="track-row">
+                  <span class="track-label">Master Transient</span>
+                  <div class="track-waveform"><canvas id="master-wv" width="400" height="28"></canvas></div>
+                </div>
+                <div class="track-row">
+                  <span class="track-label small">L Channel</span>
+                  <div class="track-waveform"><canvas id="l-wv" width="400" height="18"></canvas></div>
+                </div>
+                <div class="track-row">
+                  <span class="track-label small">R Channel</span>
+                  <div class="track-waveform"><canvas id="r-wv" width="400" height="18"></canvas></div>
+                </div>
+                <div class="track-timecode">
+                  <span>00:00:00</span>
+                  <span>00:00:10 [64]</span>
+                  <span>00:05:45</span>
+                  <span>00:10:00</span>
+                </div>
+              </div>
+
+              <!-- Gain Stage -->
+              <div class="synth-panel">
+                <div class="panel-header">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 2v20M2 12h20" stroke="#666680" stroke-width="2" stroke-linecap="round"/></svg>
+                  <span class="panel-label">GAIN STAGE</span>
+                  <div class="gain-triangle">▲</div>
+                </div>
+                <div class="gain-control">
+                  <div class="gain-db-label">-∞</div>
+                  <input type="range" class="gain-slider" id="gain-slider" min="-60" max="12" value="2.4" step="0.1" />
+                  <div class="gain-db-label">+12dB</div>
+                </div>
+                <div class="gain-value" id="gain-value">+2.4dB</div>
+              </div>
+
+              <!-- Acoustic Meta -->
+              <div class="synth-panel">
+                <div class="panel-header">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 1a4 4 0 0 1 4 4v6a4 4 0 0 1-8 0V5a4 4 0 0 1 4-4z" fill="#666680"/></svg>
+                  <span class="panel-label">ACOUSTIC META</span>
+                </div>
+                <div class="acoustic-grid">
+                  <div class="acoustic-item">
+                    <div class="acoustic-label">PURE PITCH</div>
+                    <div class="acoustic-value">440.2 Hz</div>
+                  </div>
+                  <button class="acoustic-action-btn">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 1a4 4 0 0 1 4 4v6a4 4 0 0 1-8 0V5a4 4 0 0 1 4-4z" stroke="currentColor" stroke-width="2"/><path d="M19 10a7 7 0 0 1-14 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                  </button>
+                  <div class="acoustic-item">
+                    <div class="acoustic-label">SPATIAL WIDTH</div>
+                    <div class="acoustic-value">142% Stereo</div>
+                  </div>
+                  <button class="acoustic-action-btn">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 9H1m22 0h-4M5 15H1m22 0h-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                  </button>
+                </div>
+
+                <div class="freq-spectrum-container">
+                  <span class="freq-label">FREQUENCY SPECTRUM</span>
+                  <span class="anomaly-label">ANOMALIES DETECTED</span>
+                </div>
+                <div class="freq-spectrum">
+                  <canvas id="freq-canvas" width="400" height="70"></canvas>
+                </div>
+              </div>
+
+              <!-- Synth action buttons -->
+              <button class="synth-action-row-btn" onclick="navigateTo('map')">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="6" cy="6" r="3" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="18" r="3" stroke="currentColor" stroke-width="2"/><path d="M9 6h6m-6 12h6M9 9l6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                Find Similar Synthesis
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" class="arrow-icon"><path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              </button>
+              <button class="synth-action-row-btn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                Isolate Transients
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" class="arrow-icon"><path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              </button>
+
+            </div>
+          </div>
+
+          <!-- Right synthesis panel -->
+          <div class="synth-right-panel">
+            <div style="padding:16px 20px;border-bottom:1px solid var(--border-dark);flex-shrink:0;">
+              <div class="topbar-title" style="font-size:12px;">Iteration History</div>
+              <div class="topbar-subtitle" style="font-size:9px;margin-top:2px;">04_CHASE_FINAL · 12 seeds</div>
+            </div>
+
+            <div class="synth-right-scroll">
+
+              <!-- Iteration grid -->
+              <div>
+                <div class="iter-header">
+                  <span class="iter-title">ITERATION SEEDS</span>
+                  <button class="btn-view-all" onclick="navigateTo('library')">VIEW ALL 12 ↗</button>
+                </div>
+                <div class="iter-grid">
+                  <div class="iter-card active-iter" onclick="selectIter(this)">
+                    <div class="iter-tag">HMX_Active</div>
+                    <div class="iter-waveform">
+                      <canvas id="iter-wv1" width="110" height="36"></canvas>
+                    </div>
+                    <div class="iter-name">Aggressive_Énigm...</div>
+                  </div>
+                  <div class="iter-card" onclick="selectIter(this)">
+                    <div class="iter-name-sm">FADE</div>
+                    <div class="iter-waveform empty"></div>
+                    <div class="iter-name">Metallic_Resonance...</div>
+                  </div>
+                  <div class="iter-card" onclick="selectIter(this)">
+                    <div class="iter-name-sm">MIST</div>
+                    <div class="iter-waveform empty"></div>
+                    <div class="iter-name">Ambient_Times_Wet</div>
+                  </div>
+                  <div class="iter-card generate-new" onclick="navigateTo('landing')">
+                    <div class="generate-icon">+</div>
+                    <div class="iter-name">GENERATE NEW</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Export Config -->
+              <div class="export-config-panel">
+                <div class="export-config-header">
+                  <span class="export-config-label">Export Config</span>
+                  <label class="toggle-switch">
+                    <input type="checkbox" checked id="export-toggle" />
+                    <span class="toggle-track"></span>
+                  </label>
+                </div>
+                <ul class="export-config-list">
+                  <li>· Format: WAV 24-bit / 48kHz</li>
+                  <li>· Normalization: ITL -0.1dB</li>
+                  <li>· Target: Premiere Pro XR</li>
+                </ul>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div><!-- /#app -->
+
+  <script src="app.js"></script>
+</body>
+</html>
